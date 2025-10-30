@@ -81,7 +81,10 @@ export default function IndexPage() {
                 Convertí tu idea en una aplicación web profesional. Te ayudamos a estar presente en internet con soluciones a medida que potencian tu emprendimiento. ¡Tu éxito también es el nuestro!
               </p>
               <div className={styles.satisfactionContainer}>
-                <h3 className={styles.satisfactionTitle}>Satisfacción garantizada</h3>
+                <h3 className={styles.satisfactionTitle}>
+                  <span>Satisfacción garantizada</span>
+                  <span>100%</span>
+                </h3>
                 <Progress value={100} className={styles.satisfactionProgress} />
               </div>
             </div>

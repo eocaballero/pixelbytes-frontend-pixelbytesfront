@@ -6,7 +6,7 @@
 .heroSection {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 32px 1rem 0;
 }
 
 .heroContent {
@@ -57,16 +57,16 @@
   margin: 0;
 }
 
-/* Desktop: 50% images (2x2 grid), 50% text */
+/* Desktop: Grid layout matching two column section */
 @media (min-width: 768px) {
   .heroSectionContent {
-    flex-direction: row;
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+      gap: 2rem;
     align-items: stretch;
   }
 
   .imageGrid {
-    flex: 0 0 50%;
     height: 100%;
   }
 
@@ -76,12 +76,11 @@
   }
 
   .textContent {
-    flex: 0 0 calc(50% - 2rem);
     justify-content: center;
   }
 
-  .heroSection {
-    padding: 3rem 1rem;
+    .heroSection {
+    padding: 32px 2rem 0;
   }
 }
 
@@ -99,10 +98,10 @@
 .twoColumnSection {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 40px 1rem 40px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+    gap: 1.5rem;
 }
 
 .columnLeft,
@@ -144,7 +143,8 @@
 
 .columnRight {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 .webBox {
@@ -179,6 +179,7 @@
   line-height: 1.6;
   color: #555555;
   margin: 0;
+  text-align: justify;
 }
 
 .satisfactionContainer {
@@ -190,6 +191,9 @@
   font-weight: bold;
   color: #333333;
   margin: 0 0 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .satisfactionProgress {
@@ -205,10 +209,26 @@
 @media (min-width: 768px) {
   .twoColumnSection {
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+      gap: 2rem;
+        padding: 40px 2rem 40px;
+  }
+
+  .columnLeft {
+    max-width: 500px;
+  }
+
+  .webBox {
+    max-width: 450px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroSectionContent {
+      gap: 2.5rem;
   }
 
   .twoColumnSection {
-    padding: 3rem 1rem 4rem;
+      gap: 2.5rem;
+        padding: 40px 2rem 40px;
   }
 }
