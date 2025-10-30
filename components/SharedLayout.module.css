@@ -1,0 +1,249 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: Arial, sans-serif;
+}
+
+/* Header - Clean White Design */
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+}
+
+/* Desktop Navigation */
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.desktopNav a {
+  color: #333333;
+  text-decoration: none;
+  transition: color var(--animation-duration-fast);
+  padding: 0.5rem;
+}
+
+.desktopNav a:hover {
+  color: #FF6600;
+}
+
+.navSeparator {
+  color: #cccccc;
+}
+
+/* Mobile Menu Toggle */
+.mobileMenuToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #333333;
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color var(--animation-duration-fast);
+}
+
+.mobileMenuToggle:hover {
+  color: #FF6600;
+}
+
+/* Mobile Menu Overlay */
+.mobileMenuOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: var(--z-overlay);
+  animation: fadeIn var(--animation-duration-fast) ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile Menu */
+.mobileMenu {
+  position: fixed;
+  top: 82px; /* Below header */
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-lg);
+  z-index: calc(var(--z-overlay) + 1);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0;
+  animation: slideIn var(--animation-duration-normal) ease;
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mobileMenu a {
+  color: #333333;
+  text-decoration: none;
+  padding: 1rem 1.5rem;
+  transition: all var(--animation-duration-fast);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.mobileMenu a:hover {
+  color: #FF6600;
+  background-color: #f9f9f9;
+}
+
+.mobileMenu a.activeLink {
+  color: #FF6600;
+  font-weight: bold;
+  background-color: #fff5f0;
+}
+
+.mobileMenuSecondary {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileMenuSecondary a {
+  font-size: 0.875rem;
+  color: #666666;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+}
+
+.mobileMenuSecondary a:hover {
+  color: #FF6600;
+}
+
+.mobileMenuSecondary a.activeLink {
+  color: #FF6600;
+  font-weight: bold;
+  background-color: #fff5f0;
+}
+
+/* Main Content */
+.main {
+  flex-grow: 1;
+  width: 100%;
+}
+
+/* Footer - Keep Original Design */
+.footer {
+  background-color: #e5e5e5;
+  padding: 1.5rem 1rem;
+  border-top: 1px solid #cccccc;
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-nav-low);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.footerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+  text-align: center;
+}
+
+.footerLeft {
+  display: flex;
+  justify-content: center;
+}
+
+.footerCenter {
+  display: flex;
+  justify-content: center;
+}
+
+
+
+.footerLogo {
+  height: 40px;
+  width: auto;
+  filter: grayscale(100%);
+}
+
+.footerInfo {
+  font-size: 0.875rem;
+  color: #666666;
+  margin: 0;
+}
+
+
+
+/* Desktop Styles */
+@media (min-width: 768px) {
+  .desktopNav {
+    display: flex;
+  }
+
+  .mobileMenuToggle {
+    display: none;
+  }
+
+  .footerContent {
+    grid-template-columns: auto 1fr;
+    text-align: left;
+  }
+
+  .footerLeft {
+    justify-content: flex-start;
+  }
+
+  .footerCenter {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktopNav {
+    gap: 2rem;
+  }
+}

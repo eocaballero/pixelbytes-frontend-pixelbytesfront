@@ -1,0 +1,214 @@
+.pageContainer {
+  background-color: #ffffff;
+}
+
+/* Hero Section */
+.heroSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.heroContent {
+  width: 100%;
+}
+
+.heroSectionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Image Grid - Always 2 images side by side (1 row x 2 columns) */
+.imageGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: 0;
+  width: 100%;
+}
+
+.gridImage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+/* Text Content */
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.heroSectionTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #FF6600;
+  margin: 0;
+}
+
+.heroSectionText {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #333333;
+  text-align: justify;
+  margin: 0;
+}
+
+/* Desktop: 50% images (2x2 grid), 50% text */
+@media (min-width: 768px) {
+  .heroSectionContent {
+    flex-direction: row;
+    gap: 2rem;
+    align-items: stretch;
+  }
+
+  .imageGrid {
+    flex: 0 0 50%;
+    height: 100%;
+  }
+
+  .gridImage {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .textContent {
+    flex: 0 0 calc(50% - 2rem);
+    justify-content: center;
+  }
+
+  .heroSection {
+    padding: 3rem 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroSectionText {
+    font-size: 1rem;
+  }
+  
+  .heroSectionTitle {
+    font-size: 1.35rem;
+  }
+}
+
+/* Two Column Section */
+.twoColumnSection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.columnLeft,
+.columnRight {
+  background-color: #ffffff;
+}
+
+.columnTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #FF6600;
+  margin: 0 0 1rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #FF6600;
+}
+
+.servicesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.serviceItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #333333;
+  line-height: 1.4;
+}
+
+.serviceIcon {
+  color: #FF6600;
+  flex-shrink: 0;
+}
+
+.columnRight {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.webBox {
+  background-color: #f5f5f5;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.webBoxIcon {
+  background-color: #FF6600;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 1.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.webBoxTitle {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #333333;
+  margin: 0 0 0.75rem 0;
+}
+
+.webBoxText {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0;
+}
+
+.satisfactionContainer {
+  margin-top: 1.25rem;
+}
+
+.satisfactionTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333333;
+  margin: 0 0 0.5rem 0;
+}
+
+.satisfactionProgress {
+  width: 100%;
+  height: 1.25rem;
+  background-color: #e0e0e0;
+}
+
+.satisfactionProgress [class*="indicator"] {
+  background-color: #7cb342;
+}
+
+@media (min-width: 768px) {
+  .twoColumnSection {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .twoColumnSection {
+    padding: 3rem 1rem 4rem;
+  }
+}
