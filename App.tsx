@@ -1,10 +1,10 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import { GlobalContextProviders } from "./components/_globalContextProviders";
-import Page_0 from "./pages/_index.tsx";
-import PageLayout_0 from "./pages/_index.pageLayout.tsx";
-import Page_1 from "./pages/$.tsx";
-import PageLayout_1 from "./pages/$.pageLayout.tsx";
+import Page_0 from "./pages/$.tsx";
+import PageLayout_0 from "./pages/$.pageLayout.tsx";
+import Page_1 from "./pages/_index.tsx";
+import PageLayout_1 from "./pages/_index.pageLayout.tsx";
 
 if (!window.requestIdleCallback) {
   window.requestIdleCallback = (cb) => {
@@ -14,10 +14,10 @@ if (!window.requestIdleCallback) {
 
 import "./base.css";
 
-const fileNameToRoute = new Map([["./pages/_index.tsx","/"],["./pages/$.tsx","/*"]]);
+const fileNameToRoute = new Map([["./pages/$.tsx","/*"],["./pages/_index.tsx","/"]]);
 const fileNameToComponent = new Map([
-    ["./pages/_index.tsx", Page_0],
-["./pages/$.tsx", Page_1],
+    ["./pages/$.tsx", Page_0],
+["./pages/_index.tsx", Page_1],
   ]);
 
 function makePageRoute(filename: string) {
@@ -98,8 +98,8 @@ export function App() {
       <GlobalContextProviders>
         <Routes>
           {toElement({ trie: buildLayoutTrie({
-"./pages/_index.tsx": PageLayout_0,
-"./pages/$.tsx": PageLayout_1,
+"./pages/$.tsx": PageLayout_0,
+"./pages/_index.tsx": PageLayout_1,
 }), fileNameToRoute, makePageRoute })} 
           <Route path="*" element={<NotFound />} />
         </Routes>

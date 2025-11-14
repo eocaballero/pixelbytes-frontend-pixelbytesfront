@@ -1,6 +1,9 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { ThemeModeSwitch } from "./ThemeModeSwitch";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { useTranslation } from "../helpers/translations";
 import styles from "./SharedLayout.module.css";
 
 interface SharedLayoutProps {
@@ -8,6 +11,7 @@ interface SharedLayoutProps {
 }
 
 export const SharedLayout = ({ children }: SharedLayoutProps) => {
+  const t = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -25,7 +29,7 @@ export const SharedLayout = ({ children }: SharedLayoutProps) => {
         <div className={styles.headerContent}>
           <Link to="/" onClick={closeMobileMenu}>
             <img 
-              src="https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/26ebbd22-7395-4fe7-a10f-681d25e1f3fd.png" 
+              src="https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/df9430b6-c0bc-447f-a958-1e012f045ae9.png" 
               alt="PIXELBYTES" 
               className={styles.logo}
             />
@@ -33,13 +37,16 @@ export const SharedLayout = ({ children }: SharedLayoutProps) => {
           
           {/* Desktop Navigation */}
           <nav className={styles.desktopNav}>
-            <Link to="/">Inicio</Link>
+            <Link to="/">{t.nav_home}</Link>
             <span className={styles.navSeparator}>|</span>
-            <Link to="/aplicaciones">Aplicaciones</Link>
+            <Link to="/aplicaciones">{t.nav_apps}</Link>
             <span className={styles.navSeparator}>|</span>
-            <Link to="/webs">Webs</Link>
+            <Link to="/webs">{t.nav_websites}</Link>
             <span className={styles.navSeparator}>|</span>
-            <Link to="/contacto">Contacto</Link>
+            <Link to="/contacto">{t.nav_contact}</Link>
+            <span className={styles.navSeparator}>|</span>
+            <ThemeModeSwitch />
+            <LanguageSwitch />
           </nav>
 
           {/* Mobile Menu Toggle */}
@@ -66,58 +73,32 @@ export const SharedLayout = ({ children }: SharedLayoutProps) => {
               onClick={closeMobileMenu}
               className={location.pathname === '/' ? styles.activeLink : ''}
             >
-              Inicio
+              {t.nav_home}
             </Link>
             <Link 
               to="/aplicaciones" 
               onClick={closeMobileMenu}
               className={location.pathname === '/aplicaciones' ? styles.activeLink : ''}
             >
-              Aplicaciones
+              {t.nav_apps}
             </Link>
             <Link 
               to="/webs" 
               onClick={closeMobileMenu}
               className={location.pathname === '/webs' ? styles.activeLink : ''}
             >
-              Webs
+              {t.nav_websites}
             </Link>
             <Link 
               to="/contacto" 
               onClick={closeMobileMenu}
               className={location.pathname === '/contacto' ? styles.activeLink : ''}
             >
-              Contacto
+              {t.nav_contact}
             </Link>
-            <div className={styles.mobileMenuSecondary}>
-              <Link 
-                to="/faqs" 
-                onClick={closeMobileMenu}
-                className={location.pathname === '/faqs' ? styles.activeLink : ''}
-              >
-                Faq's
-              </Link>
-              <Link 
-                to="/aviso-legal" 
-                onClick={closeMobileMenu}
-                className={location.pathname === '/aviso-legal' ? styles.activeLink : ''}
-              >
-                Aviso Legal
-              </Link>
-              <Link 
-                to="/mapa" 
-                onClick={closeMobileMenu}
-                className={location.pathname === '/mapa' ? styles.activeLink : ''}
-              >
-                Mapa del Sitio
-              </Link>
-              <Link 
-                to="/enlaces" 
-                onClick={closeMobileMenu}
-                className={location.pathname === '/enlaces' ? styles.activeLink : ''}
-              >
-                Enlaces
-              </Link>
+            <div className={styles.mobileMenuThemeSwitch}>
+              <ThemeModeSwitch showLabel={true} onThemeChange={closeMobileMenu} />
+              <LanguageSwitch showLabel={true} onLanguageChange={closeMobileMenu} />
             </div>
           </nav>
         </>
@@ -129,13 +110,13 @@ export const SharedLayout = ({ children }: SharedLayoutProps) => {
         <div className={styles.footerContent}>
           <div className={styles.footerLeft}>
             <img 
-              src="https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/26ebbd22-7395-4fe7-a10f-681d25e1f3fd.png" 
+              src="https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/df9430b6-c0bc-447f-a958-1e012f045ae9.png" 
               alt="PIXELBYTES" 
               className={styles.footerLogo}
             />
           </div>
           <div className={styles.footerCenter}>
-            <p className={styles.footerInfo}>info@pixelbytes.com.ar | +54-351-3659054</p>
+            <p className={styles.footerInfo}>info@pixelbytes.com.ar | +54-351-3659054 | +39-344-6620302</p>
           </div>
         </div>
       </footer>

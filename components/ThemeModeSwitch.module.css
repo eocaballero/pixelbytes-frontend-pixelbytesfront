@@ -12,6 +12,17 @@
   transform: scale(1.05);
 }
 
+.buttonWithLabel {
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
 .icon {
   color: var(--foreground);
   transition: transform var(--animation-duration-normal) ease;

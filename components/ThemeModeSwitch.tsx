@@ -16,6 +16,7 @@ import {
   switchToAutoMode,
   getCurrentThemeMode,
 } from "../helpers/themeMode";
+import { useTranslation } from "../helpers/translations";
 import styles from "./ThemeModeSwitch.module.css";
 
 export interface ThemeModeSwitchProps {
@@ -23,14 +24,25 @@ export interface ThemeModeSwitchProps {
    * Optional CSS class to apply to the component
    */
   className?: string;
+  /**
+   * If true, displays the theme label next to the icon
+   */
+  showLabel?: boolean;
+  /**
+   * Optional callback to invoke after theme change
+   */
+  onThemeChange?: () => void;
 }
 
 // Note: if the current style only supports one mode (light or dark), we will need to
 // first update the global style to support 2 modes before using this component.
 export const ThemeModeSwitch = ({
   className,
+  showLabel = false,
+  onThemeChange,
 }: ThemeModeSwitchProps) => {
   const [currentMode, setCurrentMode] = useState<ThemeMode>("light");
+  const t = useTranslation();
 
   // Initialize theme on component mount
   useEffect(() => {
@@ -52,6 +64,7 @@ export const ThemeModeSwitch = ({
     }
     
     setCurrentMode(mode);
+    onThemeChange?.();
   };
 
   const getThemeIcon = () => {
@@ -67,17 +80,31 @@ export const ThemeModeSwitch = ({
     }
   };
 
+  const getThemeLabel = () => {
+    switch (currentMode) {
+      case "light":
+        return t.theme_light;
+      case "dark":
+        return t.theme_dark;
+      case "auto":
+        return t.theme_auto;
+      default:
+        return t.theme_light;
+    }
+  };
+
   return (
     <div className={`${styles.container} ${className || ""}`}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button
             variant="ghost"
-            size="icon-md"
-            aria-label={`Current theme: ${currentMode}. Click to change theme`}
-            className={styles.themeButton}
+            size={showLabel ? "md" : "icon-md"}
+            aria-label={t.theme_aria(currentMode)}
+            className={`${styles.themeButton} ${showLabel ? styles.buttonWithLabel : ""}`}
           >
             {getThemeIcon()}
+            {showLabel && <span className={styles.label}>{getThemeLabel()}</span>}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -86,7 +113,7 @@ export const ThemeModeSwitch = ({
             onClick={() => applyThemeMode("light")}
           >
             <Sun size={16} className={styles.menuIcon} />
-            Light
+            {t.theme_light}
             {currentMode === "light" && (
               <span className={styles.checkmark}>✓</span>
             )}
@@ -96,7 +123,7 @@ export const ThemeModeSwitch = ({
             onClick={() => applyThemeMode("dark")}
           >
             <Moon size={16} className={styles.menuIcon} />
-            Dark
+            {t.theme_dark}
             {currentMode === "dark" && (
               <span className={styles.checkmark}>✓</span>
             )}
@@ -106,7 +133,7 @@ export const ThemeModeSwitch = ({
             onClick={() => applyThemeMode("auto")}
           >
             <SunMoon size={16} className={styles.menuIcon} />
-            Auto
+            {t.theme_auto}
             {currentMode === "auto" && (
               <span className={styles.checkmark}>✓</span>
             )}

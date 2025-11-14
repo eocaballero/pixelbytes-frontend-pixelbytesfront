@@ -1,0 +1,59 @@
+.container {
+  display: inline-flex;
+  position: relative;
+}
+
+.switchButton {
+  position: relative;
+  transition: transform var(--animation-duration-normal) ease;
+}
+
+.switchButton:hover {
+  transform: scale(1.05);
+}
+
+.buttonWithLabel {
+  gap: var(--spacing-2);
+}
+
+.label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.icon {
+  color: var(--foreground);
+  transition: transform var(--animation-duration-normal) ease;
+}
+
+.langCode {
+  font-family: var(--font-family-monospace);
+  font-weight: 700;
+  font-size: 0.8rem;
+  margin-right: var(--spacing-3);
+  color: var(--muted-foreground);
+  width: 2ch;
+  text-align: center;
+}
+
+.activeItem .langCode {
+  color: var(--primary);
+}
+
+.activeItem {
+  font-weight: 500;
+  color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary), transparent 90%) !important;
+}
+
+.checkmark {
+  margin-left: auto;
+  font-weight: bold;
+}
+
+/* Dark mode adjustments */
+:global(.dark) .icon {
+  color: var(--foreground);
+}

@@ -9,7 +9,7 @@
     box-shadow: var(--shadow-md);
     padding: var(--spacing-2);
     animation: scaleIn var(--animation-duration-normal) ease-out;
-    z-index: var(--z-overlay);
+    z-index: calc(var(--z-overlay) + 100);
   }
 
   .subContent {
