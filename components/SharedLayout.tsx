@@ -5,12 +5,8 @@ import { ThemeModeSwitch } from "./ThemeModeSwitch";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { useTranslation } from "../helpers/translations";
 import { useIsDarkMode } from "../helpers/useIsDarkMode";
+import { LOGO_LIGHT_URL, LOGO_DARK_URL } from "../helpers/assetUrls";
 import styles from "./SharedLayout.module.css";
-
-const LOGO_LIGHT =
-  "https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/df9430b6-c0bc-447f-a958-1e012f045ae9.png";
-const LOGO_DARK =
-"https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/0c590ab0-234c-4a9d-bc11-820178285593.png";
 
 interface SharedLayoutProps {
   children: React.ReactNode;
@@ -21,7 +17,7 @@ export const SharedLayout = ({ children }: SharedLayoutProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const isDarkMode = useIsDarkMode();
-  const logoSrc = isDarkMode ? LOGO_DARK : LOGO_LIGHT;
+  const logoSrc = isDarkMode ? LOGO_DARK_URL : LOGO_LIGHT_URL;
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);

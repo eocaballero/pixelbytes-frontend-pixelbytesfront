@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import { useTranslation } from "../helpers/translations";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { NOT_FOUND_IMAGE_URL } from "../helpers/assetUrls";
 import { Button } from "../components/Button";
 import styles from "./$.module.css";
 
@@ -18,7 +19,7 @@ export default function NotFoundPage() {
       <main className={styles.container}>
         <div className={styles.content}>
           <img
-            src="https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb/f964a9c4-e1fa-4e97-9cdf-2a32aada2a84.png"
+            src={NOT_FOUND_IMAGE_URL}
             alt="PIXELBYTES"
             className={styles.image}
           />
