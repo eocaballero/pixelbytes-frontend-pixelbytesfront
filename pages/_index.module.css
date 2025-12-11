@@ -154,6 +154,16 @@
   padding: 1.5rem;
   width: 100%;
   max-width: 400px;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform var(--animation-duration-normal), box-shadow var(--animation-duration-normal);
+}
+
+.webBox:hover {
+  transform: translateY(-0.125rem);
+  box-shadow: var(--shadow-md);
 }
 
 .webBoxIcon {

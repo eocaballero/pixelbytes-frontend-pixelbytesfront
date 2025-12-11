@@ -5,6 +5,8 @@ import Page_0 from "./pages/$.tsx";
 import PageLayout_0 from "./pages/$.pageLayout.tsx";
 import Page_1 from "./pages/_index.tsx";
 import PageLayout_1 from "./pages/_index.pageLayout.tsx";
+import Page_2 from "./pages/contacto.tsx";
+import PageLayout_2 from "./pages/contacto.pageLayout.tsx";
 
 if (!window.requestIdleCallback) {
   window.requestIdleCallback = (cb) => {
@@ -14,10 +16,11 @@ if (!window.requestIdleCallback) {
 
 import "./base.css";
 
-const fileNameToRoute = new Map([["./pages/$.tsx","/*"],["./pages/_index.tsx","/"]]);
+const fileNameToRoute = new Map([["./pages/$.tsx","/*"],["./pages/_index.tsx","/"],["./pages/contacto.tsx","/contacto"]]);
 const fileNameToComponent = new Map([
     ["./pages/$.tsx", Page_0],
 ["./pages/_index.tsx", Page_1],
+["./pages/contacto.tsx", Page_2],
   ]);
 
 function makePageRoute(filename: string) {
@@ -100,6 +103,7 @@ export function App() {
           {toElement({ trie: buildLayoutTrie({
 "./pages/$.tsx": PageLayout_0,
 "./pages/_index.tsx": PageLayout_1,
+"./pages/contacto.tsx": PageLayout_2,
 }), fileNameToRoute, makePageRoute })} 
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { Progress } from "../components/Progress";
 import { useTranslation } from "../helpers/translations";
@@ -14,8 +15,6 @@ export default function IndexPage() {
     t.home_service3,
     t.home_service4,
     t.home_service5,
-    t.home_service6,
-    t.home_service7,
   ];
 
   return (
@@ -72,9 +71,8 @@ export default function IndexPage() {
             </ul>
           </div>
           <div className={styles.columnRight}>
-            <div className={styles.webBox}>
+            <Link to="/contacto" className={styles.webBox}>
               <div className={styles.webBoxIcon}>{t.home_miweb_title}</div>
-              <h3 className={styles.webBoxTitle}>{t.home_miweb_title}</h3>
               <p className={styles.webBoxText}>
                 {t.home_miweb_description}
               </p>
@@ -85,7 +83,7 @@ export default function IndexPage() {
                 </h3>
                 <Progress value={100} className={styles.satisfactionProgress} />
               </div>
-            </div>
+            </Link>
           </div>
         </section>
       </div>

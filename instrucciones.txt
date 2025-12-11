@@ -1,0 +1,5 @@
+- Para reinstalar dependencias y demas: pnpm i
+- Para ejecutar la app en modo dev: pnpm vite dev
+- Para hacer build: pnpm vite build
+
+

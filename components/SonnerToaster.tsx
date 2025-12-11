@@ -16,6 +16,10 @@ export const SonnerToaster = ({ className, ...props }: ToasterProps) => {
         unstyled: true,
         classNames: {
           toast: styles.toast,
+          error: styles.error,
+          success: styles.success,
+          warning: styles.warning,
+          info: styles.info,
           content: styles.content,
           title: styles.title,
           actionButton: styles.actionButton,

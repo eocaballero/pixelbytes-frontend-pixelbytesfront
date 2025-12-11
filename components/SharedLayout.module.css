@@ -51,6 +51,7 @@
   text-decoration: none;
   transition: color var(--animation-duration-fast);
   padding: 0.5rem;
+  white-space: nowrap;
 }
 
 .desktopNav a:hover {
