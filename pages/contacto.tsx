@@ -19,7 +19,7 @@ import { Textarea } from "../components/Textarea";
 import { Button } from "../components/Button";
 import styles from "./contacto.module.css";
 
-const API_URL = "https://pixelbytes-minimalapi-bjhugkfrd0d2fqct.brazilsouth-01.azurewebsites.net/contacto";
+const API_URL = "https://api.pixelbytes.com.ar/contacto";
 
 /**
  * Custom error class for API errors that may contain a detail message from the server.
