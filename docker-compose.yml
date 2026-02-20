@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  pixelbytes:
+    build: .
+    ports:
+      - "3344:3344"
+    environment:
+      - NODE_ENV=production
+    # Mount your local env.json to the container so the server can load configuration
+    volumes:
+      - ./env.json:/app/env.json:ro

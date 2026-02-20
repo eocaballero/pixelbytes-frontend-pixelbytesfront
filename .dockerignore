@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.vscode
+npm-debug.log
+pnpm-debug.log
+env.json
+.env
+.env.*
+coverage
+*.log

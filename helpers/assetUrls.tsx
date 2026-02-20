@@ -1,4 +1,4 @@
-export const ASSETS_BASE_URL = "https://assets.floot.app/b8a35fa9-4ace-4571-b758-450ba6aec3cb";
+export const ASSETS_BASE_URL = ".";
 
 export const LOGO_LIGHT_URL = `${ASSETS_BASE_URL}/df9430b6-c0bc-447f-a958-1e012f045ae9.png`;
 
